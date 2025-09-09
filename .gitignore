@@ -1,0 +1,16 @@
+# Environment variables and secrets
+.env
+
+# Local databases
+chroma_db/
+
+# Python cache files
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Personal notes and documentation
+notes.txt
+
+#data files used for testing
+data/
