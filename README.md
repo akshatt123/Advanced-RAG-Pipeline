@@ -109,15 +109,15 @@ This starts the API server on `http://localhost:8000`
 ### Step 4: Test the API
 ```bash
 # Option 1: Use the web interface (Recommended)
-# Just open your browser and go to: http://localhost:8000
+Just open your browser and go to: http://localhost:8000
 
 # Option 2: Use curl (Windows PowerShell)
 curl -X POST "http://localhost:8000/api/ask" -H "Content-Type: application/json" -d "{\"question\": \"What is this document about?\"}"
 
 # Option 3: Use interactive API docs
-# Open your browser and go to: http://localhost:8000/docs
+Open your browser and go to: http://localhost:8000/docs
 
-
+```
 
 ## 📖 Usage
 
@@ -129,38 +129,34 @@ curl -X POST "http://localhost:8000/api/ask" -H "Content-Type: application/json"
 | `python main.py serve` | Start API server | Every time you want to use the system |
 | `python main.py serve --host 0.0.0.0 --port 8000 --reload` | Start server with custom settings | For production or development |
 
-### API Endpoints
+
 
 - **GET** `/` - Health check
 - **POST** `/api/ask` - Ask questions to the RAG system
   - Request body: `{"question": "Your question here"}`
   - Response: `{"answer": "Generated answer"}`
 
-### Workflow
+
 
 #### First Time Setup:
+
 ```bash
-# 1. Add documents to data/ folder
-# 2. Build knowledge base
+
 python main.py ingest
 
-# 3. Start server
 python main.py serve
 ```
 
 #### Daily Usage:
 ```bash
-# Just start the server (ingestion already done)
 python main.py serve
 ```
 
 #### Adding New Documents:
 ```bash
-# 1. Add new files to data/ folder
-# 2. Rebuild knowledge base
+
 python main.py ingest
 
-# 3. Start server (or restart if already running)
 python main.py serve
 ```
 
@@ -175,10 +171,9 @@ python main.py serve
 
 #### Option 2: Use curl (Command Line)
 ```bash
-# Start server
 python main.py serve
 
-# In another terminal, test with curl (Windows PowerShell)
+
 curl -X POST "http://localhost:8000/api/ask" -H "Content-Type: application/json" -d "{\"question\": \"What are the main topics in the documents?\"}"
 ```
 
